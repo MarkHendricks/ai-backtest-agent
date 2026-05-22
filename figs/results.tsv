@@ -1,0 +1,22 @@
+run	net_sharpe	gross_sharpe	avg_net_pnl	avg_cost	max_drawdown	avg_hper_days	avg_leverage	alpha_type	status	description
+1	-0.0162	0.5792	-2281.33	83996.46	-181243.83	1.52	1.0	mean_rev	keep	baseline
+2	-0.0162	0.5792	-2281.33	83996.46	-181243.83	1.52	1.0	mean_rev	revert	lookback sweep (10 best)
+3	0.1042	0.5086	14400.24	55808.48	-176796.79	2.3	1.0	mean_rev	keep	tcost_penalty=0.001
+4	0.1539	0.5793	20022.39	55326.5	-191602.92	2.31	1.0	mean_rev	keep	risk_aversion=20
+5	-0.1201	0.2691	-17694.46	57298.51	-243927.66	2.25	1.0	mean_rev	revert	EWMA cov (all worse)
+6	-0.1884	0.3526	-28763.63	82593.7	-241657.11	1.56	1.0	mean_rev+vol	revert	vol blend (raises costs)
+7	0.165	0.5785	21339.05	53445.68	-191520.14	2.39	1.0	mean_rev+overnight	keep	overnight_blend=0.1
+8	0.165	0.5785	21339.05	53445.68	-191520.14	2.39	1.0	mean_rev+overnight	revert	tcost_penalty resweep (0.001 still best)
+9	-0.14	0.464	-18128.89	78182.3	-183421.13	1.63	1.0	mean_rev+1d	revert	1-day rev blend (costs explode)
+10	0.102	0.8979	12387.73	96567.41	-217872.85	1.32	1.0	mean_rev+zscr	revert	vol normalize (raises costs)
+11	0.165	0.5785	21339.05	53445.68	-191520.14	2.39	1.0	mean_rev+overnight	keep	session baseline
+12	0.2981	0.7141	38576.15	53810.72	-183550.22	2.37	1.0	mean_rev+overnight	keep	cov_lookback=90
+13	0.321	0.7432	41036.92	53967.16	-178935.62	2.37	1.0	mean_rev+overnight	keep	cov_shrink=0.0
+14	0.302	0.7243	38499.74	53832.83	-180206.48	2.37	1.0	mean_rev+overnight+intraday	revert	intraday blend (hurts)
+15	0.7566	1.0798	73812.94	31523.92	-99036.38	3.96	1.0	mean_rev+overnight+momentum	keep	momentum_blend=0.6,lookback=120
+16	0.8109	1.1078	89338.47	32702.38	-114895.70	3.85	1.0	mean_rev+overnight+momentum	keep	risk_aversion=13
+17	0.82	1.2395	90727.16	46419.0	-128319.42	2.74	1.0	mean_rev+overnight+momentum	keep	tcost_penalty=0.0005
+18	0.8617	1.2521	90681.88	41066.37	-110551.39	3.09	1.0	mean_rev+overnight+momentum	keep	overnight_blend=0.3
+19	0.8617	1.2521	90681.88	41066.37	-110551.39	3.09	1.0	mean_rev+overnight+momentum	revert	lookback sweep (10 still best)
+20	0.8617	1.2521	90681.88	41066.37	-110551.39	3.09	1.0	mean_rev+overnight+momentum	revert	cov_ridge sweep (trivial diff)
+21	0.8617	1.2521	90681.88	41066.37	-110551.39	3.09	1.0	mean_rev+overnight+momentum	revert	momentum_blend resweep (0.6 still best)

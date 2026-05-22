@@ -1,0 +1,11 @@
+data_path: "data.parquet"
+risk_aversion: 10.0          # lambda
+cov_lookback_days: 120       # rolling window for covariance
+alpha_lookback_days: 10     # rolling window for alpha (mean of past returns)
+budget_constraint: "dollar_neutral"  # or "long_only"
+max_position_weight: 0.1    # max absolute weight per security
+max_gross_exposure: 1.0     # sum of absolute weights
+tcost_bps: 5.0              # flat transaction cost in bps applied to all trades
+initial_capital: 1000000
+cov_ridge: 1e-6
+cov_shrink: 0.2

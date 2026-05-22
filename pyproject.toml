@@ -1,0 +1,24 @@
+[project]
+name = "ai-backtest-agent"
+version = "0.1.0"
+description = "Educational AI-agent workflow for iterating on a simple equity backtest"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "cvxpy>=1.8.2",
+    "ipywidgets>=8.0.0",
+    "lxml>=6.1.0",
+    "matplotlib>=3.10.8",
+    "numpy>=1.26.0",
+    "pandas>=3.0.1",
+    "pyarrow>=24.0.0",
+    "pyyaml>=6.0.3",
+    "snakeviz>=2.2.2",
+    "tqdm>=4.0.0",
+    "yfinance>=1.2.0",
+]
+
+[dependency-groups]
+dev = [
+    "ipykernel>=7.2.0",
+]

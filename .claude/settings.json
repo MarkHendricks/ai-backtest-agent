@@ -1,0 +1,33 @@
+{
+  "permissions": {
+    "allow": [
+      "Edit(alpha.py)",
+      "Edit(optimizer.py)",
+      "Edit(config.yaml)",
+      "Edit(risk_model.py)",
+      "Write(alpha.py)",
+      "Write(optimizer.py)",
+      "Write(config.yaml)",
+      "Write(risk_model.py)",
+      "Bash(uv run backtest.py *)",
+      "Bash(uv run tools/sweep.py *)",
+      "Bash(tail *)",
+      "Bash(git add *)",
+      "Bash(git checkout *)",
+      "Bash(git commit *)"
+    ]
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "$CLAUDE_PROJECT_DIR/tools/new_branch.sh"
+          }
+        ]
+      }
+    ]
+  }
+}
